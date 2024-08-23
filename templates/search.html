@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Payout Locations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            padding: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        select, input[type="text"] {
+            font-size: 16px;
+            padding: 8px;
+            margin: 10px;
+            width: 200px;
+        }
+        form {
+            display: inline-block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Find Payout Locations</h1>
+        <form id="locationForm">
+            <div class="form-group">
+                <label for="searchBy">Search By:</label>
+                <select id="searchBy" name="searchBy">
+                    <option value="location">Location</option>
+                    <option value="city">City</option>
+                    <option value="currency">Currency</option>
+                    <option value="countryCode">Country Code</option>
+                    <option value="description">Description</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="text" id="searchValue" name="searchValue" placeholder="Enter search value" required>
+            </div>
+            <button type="submit" class="btn">Find Locations</button>
+        </form>
+        <div id="map" style="height: 400px; width: 100%;"></div>
+        <div id="locations"></div>
+
+        <script>
+            let map;
+
+            function initMap() {
+                map = new google.maps.Map(document.getElementById('map'), {
+                    center: { lat: 0, lng: 0 },
+                    zoom: 2
+                });
+            }
+
+            document.getElementById('locationForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const formData = new FormData(this);
+                fetch('/get_locations', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const locationsDiv = document.getElementById('locations');
+                    locationsDiv.innerHTML = '';
+                    data.forEach(location => {
+                        const locationDiv = document.createElement('div');
+                        locationDiv.innerHTML = `
+                            <p>Latitude: ${location.latitude}, Longitude: ${location.longitude}</p>
+                            <p>City: ${location.city || 'N/A'}</p>
+                            <p>Currency: ${location.currency || 'N/A'}</p>
+                            <p>Description: ${location.description || 'N/A'}</p>
+                            <img src="${location.image}" alt="Location Image" style="width: 100px; height: auto;">
+                        `;
+                        locationsDiv.appendChild(locationDiv);
+
+                        // Add marker to map
+                        new google.maps.Marker({
+                            position: { lat: location.latitude, lng: location.longitude },
+                            map: map,
+                            title: `Location: ${location.latitude}, ${location.longitude}`
+                        });
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+            });
+
+            window.onload = initMap;
+        </script>
+        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDeVha2Dx1bHrF53CQOwNyahYOFUq_rqak"></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Adjusting flag icon size
+.country-list img {
+    width: 16px;
+    height: 12px; 
+    object-fit: cover; 
+    margin-right: 8px; 
+}
+
+Center alignment and spacing for the country list
+.country-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+#Generalstyles
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #fff;
+    color: #333;
+}
+
+
+header {
+    text-align: center;
+    margin: 20px 0;
+    background-color: #ff6600;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+form {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+select, input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #e65c00;
+}
+
+
+footer {
+    background-color: #ff6600;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 5px;
+    background-color: #e65c00;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+.flag-icon {
+    width: 16px;
+    height: 12px; 
+    object-fit: cover; 
+    margin-right: 5px; 
+    vertical-align: middle; 
+}
+.country-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; 
+    justify-content: center; 
+}
+.country-list li {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-size: 14px; 
+} */
+
+.flag-icon {
+    width: 12px; 
+    height: auto; 
+    object-fit: cover; 
+    margin-right: 5px; 
+    vertical-align: middle; 
+    transform: scale(0.5); 
+}
+
+
+.country-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px; 
+    justify-content: center; 
+}
+
+.country-list li {
+    display: flex; 
+    align-items: center; 
+    font-size: 14px; 
+    text-align: left; 
+    margin-bottom: 10px; 
+}
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payout Location Finder</title>
+</head>
+<body>
+    <h1>Payout Location Finder</h1>
+    <input type="text" id="countryCode" placeholder="Enter Country Code">
+    <button id="findLocations">Find Locations</button>
+    <ul id="locationsList"></ul>
+
+    <script>
+        document.getElementById('findLocations').addEventListener('click', function() {
+            const countryCode = document.getElementById('countryCode').value;
+            fetch(`/get_payout_locations?country=${countryCode}`)
+                .then(response => response.json())
+                .then(data => {
+                    const locationsList = document.getElementById('locationsList');
+                    locationsList.innerHTML = ''; // Clear previous results
+                    if (data.locations) {
+                        data.locations.forEach(loc => {
+                            const li = document.createElement('li');
+                            li.textContent = `${loc.name} - ${loc.address}`;
+                            locationsList.appendChild(li);
+                        });
+                    } else {
+                        locationsList.innerHTML = `<li>${data.error}</li>`;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching locations:', error);
+                });
+        });
+    </script>
+</body>
+</html>

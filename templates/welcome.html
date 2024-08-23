@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Mukuru PI/PO Locator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #ff6600;
+            font-size: 2em;
+        }
+        h2 {
+            color: #ff6600;
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+        p {
+            color: #333;
+            line-height: 1.6;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            background: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #ff6600;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #cc5200;
+        }
+        .info, .about, .hero, .testimonials, .faqs, .contact, .newsletter, .social-media {
+            margin: 20px 0;
+        }
+        .about, .hero, .testimonials, .faqs, .contact, .newsletter, .social-media {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .about {
+            background: #f1f1f1;
+        }
+        .hero {
+            background: #ff6600;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .hero img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .testimonials blockquote {
+            background: #ffebcc;
+            border-left: 5px solid #ff6600;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .faq-item {
+            background: #f9f9f9;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .contact p, .newsletter form, .social-media a {
+            color: #333;
+        }
+        footer {
+            background: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #444;
+        }
+        footer a {
+            color: #ff6600;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .social-media a {
+            margin: 0 10px;
+        }
+        .social-media img {
+            width: 40px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Mukuru PI/PO Locator</h1>
+        <p class="info">
+            This application helps you find pay-in and pay-out locations for various countries. You can search for payout locations by entering a country code.
+        </p>
+        <h2>Available Countries</h2>
+        <ul>
+            <li>Country 1</li>
+            <li>Country 2</li>
+            <li>Country 3</li>
+            
+        </ul>
+        <a href="/search" class="btn">Find Payout Locations</a>
+        <div class="about">
+            <h2>About Mukuru</h2>
+            <p>
+                Mukuru is dedicated to providing efficient and accessible financial services across the globe. Our pay-in and pay-out locations are carefully selected to ensure convenience and reliability. Whether you need to send or receive money, Mukuru offers a wide network of locations to meet your needs.
+            </p>
+        </div>
+        <div class="hero">
+            <img src="images/mukuru-banner.jpg" alt="Mukuru Banner">
+            <h2>Mukuru Banner</h2>
+            <p>Discover our wide range of financial services and get the best deals today.</p>
+            <a href="/offers" class="btn">Explore Offers</a>
+        </div>
+        <div class="testimonials">
+            <h2>What Our Users Say</h2>
+            <blockquote>
+                <p>"Mukuru has made sending money so easy and reliable. Highly recommended!"</p>
+                <footer>- John Doe</footer>
+            </blockquote>
+            <blockquote>
+                <p>"The pay-in and pay-out locations are very convenient. Great service!"</p>
+                <footer>- Jane Smith</footer>
+            </blockquote>
+        </div>
+        <div class="faqs">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h3>How does Mukuru work?</h3>
+                <p>Mukuru provides a network of pay-in and pay-out locations globally, allowing you to send and receive money easily. You can use our application to find the nearest location based on your needs.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What is the cost of using Mukuru?</h3>
+                <p>The cost varies depending on the transaction type and location. For detailed information, please visit our fees page.</p>
+            </div>
+            
+        </div>
+        <div class="contact">
+            <h2>Contact Us</h2>
+            <p>If you have any questions or need support, please reach out to us:</p>
+            <p>Email: <a href="mailto:support@mukuru.com">support@mukuru.com</a></p>
+            <p>Phone: +123 456 7890</p>
+        </div>
+        <div class="newsletter">
+            <h2>Stay Updated</h2>
+            <form id="newsletterForm">
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+        <div class="social-media">
+    <h2>Follow Us</h2>
+    <a href="https://facebook.com" target="_blank"><img src="facebook-icon.png" alt="Facebook" style="width: 40px; height: auto;"></a>
+    <a href="https://twitter.com" target="_blank"><img src="twitter-icon.png" alt="Twitter" style="width: 40px; height: auto;"></a>
+    <a href="https://instagram.com" target="_blank"><img src="instagram-icon.png" alt="Instagram" style="width: 40px; height: auto;"></a>
+</div>
+
+    </div>
+    <footer>
+        <p>&copy; 2024 Mukuru. All rights reserved.</p>
+        <a href="/terms">Terms of Service</a> | <a href="/privacy">Privacy Policy</a>
+    </footer>
+</body>
+</html>

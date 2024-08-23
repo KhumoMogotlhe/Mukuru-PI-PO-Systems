@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map with Pins</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key=https://api-ubt.mukuru.com/taurus/v1/resources/pay-out-partners/{guid}/locations"></script>
+    <script>
+        function initMap() {
+            var map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 12,
+                center: { lat: -34.397, lng: 150.644 }  // Default center
+            });
+
+            var locations = [
+                { lat: -34.397, lng: 150.644, title: 'Location 1' },
+                { lat: -34.500, lng: 150.700, title: 'Location 2' }
+            
+            ];
+
+            locations.forEach(function(location) {
+                var marker = new google.maps.Marker({
+                    position: { lat: location.lat, lng: location.lng },
+                    map: map,
+                    title: location.title
+                });
+            });
+        }
+    </script>
+</head>
+<body onload="initMap()">
+    <div id="map" style="height: 100%; width: 100%;"></div>
+</body>
+</html>
